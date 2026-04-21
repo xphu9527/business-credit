@@ -1,0 +1,9 @@
+com\lesheng\enums\RoleEnum.class
+com\lesheng\enums\ErrorCodeEnum.class
+com\lesheng\utils\SpringContextUtil.class
+com\lesheng\bean\ErrorMsg.class
+com\lesheng\context\UserContext$LoginUser.class
+com\lesheng\exception\ErrorCodeException.class
+com\lesheng\controller\BaseController.class
+com\lesheng\utils\UUIDKeyGenerator.class
+com\lesheng\context\UserContext.class

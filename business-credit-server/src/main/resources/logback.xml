@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration  scan="true" scanPeriod="60 seconds" debug="false">
+    <!-- 日志文件命名前缀 -->
+    <property name="LOG_NAME" value="business-credit" />
+    <!-- 日志路径 -->
+    <property name="LOG_PATH" value="logs/" />
+    <!-- 日志输出格式 -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%C.%M:%L] - %msg%n"/>
+
+    <!-- 控制台输出 -->
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!--按天生成日志-->
+    <appender name="logFile"  class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <FileNamePattern>${LOG_PATH}/%d{yyyyMMdd}/${LOG_NAME}.%d.%i.log</FileNamePattern>
+            <!--日志天数 -->
+            <maxHistory>360</maxHistory>
+            <!--日志文件大小设置 -->
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>20MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="console"/>
+        <appender-ref ref="logFile" />
+    </root>
+
+    <logger name="com.*" level="info" additivity="false">
+        <appender-ref ref="logFile" />
+    </logger>
+
+    <logger name="org.*" level="info" additivity="false">
+        <appender-ref ref="logFile" />
+    </logger>
+
+</configuration>
+
