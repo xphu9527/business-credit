@@ -11,6 +11,7 @@ bin-release/
 .vscode/
 logs/
 .git/
+target/
 
 # Executables
 *.swf
